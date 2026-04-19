@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── Variables ─────────────────────────────── */
+:root {
+  --radius: 60px;
+  --transition: 0.25s ease;
+}
+
+.light {
+  --bg: #fdfeff;
+  --surface: #aef4f1;
+  --surface2: #ffffff;
+  --text: #000000;
+  --text-muted: #6a6a6a;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-light: #ffffff;
+  --danger: #e90909;
+  --done-color: #000000;
+  --border: #0044ff;
+  --shadow: 0 4px 24px rgba(79, 70, 229, 0.08);
+}
+
+.dark {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #252836;
+  --text: #f1f3f9;
+  --text-muted: #f9f9fa;
+  --accent: #818cf8;
+  --accent-hover: #6366f1;
+  --accent-light: #1e2040;
+  --danger: #f87171;
+  --done-color: #34d399;
+  --border: #2d3148;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Reset & Base ───────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ── Layout ─────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px 80px;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Header ─────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  animation: slideDown 0.4s ease;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.app-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.theme-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── Input ──────────────────────────────────── */
+.input-section {
+  display: flex;
+  gap: 10px;
+  animation: slideDown 0.4s ease 0.05s both;
+}
+
+.task-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.task-input::placeholder { color: var(--text-muted); }
+
+.task-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.add-btn {
+  background: var(--accent);
+  color: #e2e2e2;
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 22px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.add-btn:active { transform: translateY(0); }
+
+/* ── Task Section ───────────────────────────── */
+.task-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: slideDown 0.4s ease 0.1s both;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-left: 4px;
+}
+
+.completed-label { color: var(--done-color); }
+
+/* ── Task List ──────────────────────────────── */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  animation: slideIn 0.25s ease;
+}
+
+.task-item:hover {
+  border-color: var(--accent);
+  transform: translateX(2px);
+}
+
+.task-item.done {
+  opacity: 0.6;
+  border-color: var(--done-color);
+  background: color-mix(in srgb, var(--done-color) 6%, var(--surface));
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.4;
+  transition: color var(--transition);
+  font-family: 'DM Mono', monospace;
+}
+
+.done .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.check-btn, .delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  transition: transform var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+
+.check-btn:hover { transform: scale(1.2); background: var(--accent-light); }
+.delete-btn:hover { transform: scale(1.2); background: #65ff6d; }
+
+/* ── Empty State ────────────────────────────── */
+.empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 40px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 480px) {
+  .app { padding: 24px 12px 60px; }
+  .app-title { font-size: 1.2rem; }
+  .add-btn { padding: 14px 14px; font-size: 0.8rem; }
+}
